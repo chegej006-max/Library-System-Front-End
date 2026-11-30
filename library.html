@@ -6,6 +6,264 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
+        <!-- NAVIGATION -->
+        <header>
+            <nav class="navbar">
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#books">Books</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+        
+                <div class="nav-buttons">
+                    <button class="btn-outline" onclick="openLogin()">Login</button>
+                    <button class="btn-primary" onclick="openRegister()">Register</button>
+                </div>
+            </nav>
+        </header>
+        
+        
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+        
+            <div class="hero-content">
+        
+                <h1>Discover Your Next <span>Great Read</span></h1>
+        
+                <p>
+                    Explore thousands of books, expand your knowledge,
+                    and embark on a journey of discovery.
+                </p>
+        
+                <button class="btn-primary hero-btn" onclick="scrollToBooks()">
+                    Explore Books →
+                </button>
+        
+            </div>
+        
+        </section>
+        
+        <section class="stats">
+        
+            <div class="stat">
+                <h2 id="totalBooks">0</h2>
+                <p>Books Available</p>
+            </div>
+        
+            <div class="stat">
+                <h2>500+</h2>
+                <p>Registered Readers</p>
+            </div>
+        
+            <div class="stat">
+                <h2>20+</h2>
+                <p>Categories</p>
+            </div>
+        
+            <div class="stat">
+                <h2>24/7</h2>
+                <p>Access</p>
+            </div>
+        
+        </section>
+        
+        
+        <section class="books-section" id="books">
+        
+            <div class="section-heading">
+        
+                <h2>Explore Our Collection</h2>
+        
+                <p>Find books that inspire, educate and entertain.</p>
+        
+            </div>
+        
+        
+            <!-- SEARCH -->
+            <div class="search-container">
+        
+                <input type="text" id="searchInput" placeholder="Search books or authors...">
+        
+                <select id="categoryFilter">
+        
+                    <option value="all">All Categories</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Business">Business</option>
+                    <option value="Science">Science</option>
+                    <option value="Literature">Literature</option>
+                    <option value="History">History</option>
+        
+                </select>
+        
+            </div>
+        
+        
+            <!-- BOOKS -->
+            <div class="book-grid" id="bookGrid"></div>
+        
+        </section>
+        
+        
+        <!-- ABOUT SECTION -->
+        <section class="about" id="about">
+        
+            <div class="about-content">
+        
+                <h2>Knowledge Has No Limits</h2>
+        
+                <p>
+                    SmartLib is designed to make discovering and managing
+                    books easier. Our digital platform brings readers
+                    closer to knowledge through a simple and modern experience.
+                </p>
+        
+                <p>
+                    Browse our collection, find your favourite books,
+                    and keep track of your reading journey.
+                </p>
+        
+            </div>
+        
+        </section>
+        
+        
+        <!-- DASHBOARD -->
+        <section class="dashboard" id="dashboard">
+        
+            <h2>My Library Dashboard</h2>
+        
+            <div class="dashboard-cards">
+        
+                <div class="dashboard-card">
+                    <h3 id="borrowedCount">0</h3>
+                    <p>Borrowed Books</p>
+                </div>
+        
+                <div class="dashboard-card">
+                    <h3 id="returnedCount">0</h3>
+                    <p>Returned Books</p>
+                </div>
+        
+                <div class="dashboard-card">
+                    <h3 id="availableCount">0</h3>
+                    <p>Available Books</p>
+                </div>
+        
+            </div>
+        
+            <div class="borrowed-list">
+        
+                <h3>My Borrowed Books</h3>
+        
+                <div id="borrowedBooks"></div>
+        
+            </div>
+        
+        </section>
+        
+        
+        <!-- ADMIN SECTION -->
+        <section class="admin-section" id="admin">
+        
+            <h2>Library Administration</h2>
+        
+            <p>Add new books to the library collection.</p>
+        
+            <form id="addBookForm">
+        
+                <input type="text" id="newTitle" placeholder="Book Title" required>
+        
+                <input type="text" id="newAuthor" placeholder="Author" required>
+        
+                <select id="newCategory" required>
+        
+                    <option value="">Select Category</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Business">Business</option>
+                    <option value="Science">Science</option>
+                    <option value="Literature">Literature</option>
+                    <option value="History">History</option>
+        
+                </select>
+        
+                <input type="number" id="newQuantity" placeholder="Quantity" min="1" required>
+        
+                <button class="btn-primary" type="submit">
+                    Add Book
+                </button>
+        
+            </form>
+        
+        </section>
+        
+        
+        <!-- LOGIN MODAL -->
+        <div class="modal" id="loginModal">
+        
+            <div class="modal-content">
+        
+                <span class="close" onclick="closeModals()">&times;</span>
+        
+                <h2>Login</h2>
+        
+                <form id="loginForm">
+        
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+        
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+        
+                    <button class="btn-primary" type="submit">
+                        Login
+                    </button>
+        
+                </form>
+        
+            </div>
+        
+        </div>
+        
+        
+        <!-- REGISTER MODAL -->
+        <div class="modal" id="registerModal">
+        
+            <div class="modal-content">
+        
+                <span class="close" onclick="closeModals()">&times;</span>
+        
+                <h2>Create Account</h2>
+        
+                <form id="registerForm">
+        
+                    <input type="text" id="registerName" placeholder="Full Name" required>
+        
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+        
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+        
+                    <button class="btn-primary" type="submit">
+                        Register
+                    </button>
+        
+                </form>
+        
+            </div>
+        
+        </div>
+        
+        
+        <!-- FOOTER -->
+        <footer>
+        
+            <p>Empowering minds through knowledge.</p>
+        
+            <p>© 2026 SmartLib Library System</p>
+        
+        </footer>
+        
+        
+        <script src="script.js"></script>
+
         
     </body>
 </html>
