@@ -1,0 +1,639 @@
+/* =========================
+   SMARTLIB LIBRARY SYSTEM
+   JAVASCRIPT
+========================= */
+
+
+/* =========================
+   INITIAL BOOK COLLECTION
+========================= */
+
+const defaultBooks = [
+    {
+        id: 1,
+        title: "Introduction to Programming",
+        author: "John Smith",
+        category: "Technology",
+        quantity: 5,
+        borrowed: 0
+    },
+
+    {
+        id: 2,
+        title: "Business Management",
+        author: "Peter Drucker",
+        category: "Business",
+        quantity: 4,
+        borrowed: 0
+    },
+
+    {
+        id: 3,
+        title: "The Science of Everything",
+        author: "James Collins",
+        category: "Science",
+        quantity: 3,
+        borrowed: 0
+    },
+
+    {
+        id: 4,
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+        category: "Literature",
+        quantity: 6,
+        borrowed: 0
+    },
+
+    {
+        id: 5,
+        title: "World History",
+        author: "Michael Grant",
+        category: "History",
+        quantity: 4,
+        borrowed: 0
+    },
+
+    {
+        id: 6,
+        title: "Computer Networks",
+        author: "Andrew Tanenbaum",
+        category: "Technology",
+        quantity: 5,
+        borrowed: 0
+    }
+];
+
+
+/* =========================
+   LOAD DATA FROM STORAGE
+========================= */
+
+let books = JSON.parse(localStorage.getItem("smartlibBooks"));
+
+if (!Array.isArray(books)) {
+    books = defaultBooks;
+    saveBooks();
+}
+
+let borrowedBooks = JSON.parse(
+    localStorage.getItem("smartlibBorrowed")
+);
+
+if (!Array.isArray(borrowedBooks)) {
+    borrowedBooks = [];
+    saveBorrowedBooks();
+}
+
+let returnedCount = Number(
+    localStorage.getItem("smartlibReturnedCount")
+) || 0;
+
+
+/* =========================
+   SAVE DATA
+========================= */
+
+function saveBooks() {
+    localStorage.setItem(
+        "smartlibBooks",
+        JSON.stringify(books)
+    );
+}
+
+function saveBorrowedBooks() {
+    localStorage.setItem(
+        "smartlibBorrowed",
+        JSON.stringify(borrowedBooks)
+    );
+}
+
+function saveReturnedCount() {
+    localStorage.setItem(
+        "smartlibReturnedCount",
+        returnedCount
+    );
+}
+
+
+/* =========================
+   DISPLAY BOOKS
+========================= */
+
+function displayBooks(bookList = books) {
+
+    const bookGrid = document.getElementById("bookGrid");
+
+    bookGrid.innerHTML = "";
+
+    if (bookList.length === 0) {
+
+        bookGrid.innerHTML = `
+            <p class="no-books">
+                No books found.
+            </p>
+        `;
+
+        return;
+    }
+
+    bookList.forEach(book => {
+
+        const available = book.quantity - book.borrowed;
+
+        const bookCard = document.createElement("div");
+
+        bookCard.className = "book-card";
+
+        bookCard.innerHTML = `
+            <div class="book-cover">
+                📚
+            </div>
+
+            <div class="book-info">
+
+                <h3>${escapeHTML(book.title)}</h3>
+
+                <p class="book-author">
+                    By ${escapeHTML(book.author)}
+                </p>
+
+                <span class="book-category">
+                    ${escapeHTML(book.category)}
+                </span>
+
+                <p class="book-quantity">
+                    Available copies: ${available}
+                </p>
+
+                <button
+                    class="btn-primary"
+                    onclick="borrowBook(${book.id})"
+                    ${available <= 0 ? "disabled" : ""}
+                >
+                    ${available <= 0 ? "Unavailable" : "Borrow Book"}
+                </button>
+
+            </div>
+        `;
+
+        bookGrid.appendChild(bookCard);
+
+    });
+
+}
+
+
+/* =========================
+   SEARCH BOOKS
+========================= */
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", filterBooks);
+
+
+/* =========================
+   CATEGORY FILTER
+========================= */
+
+const categoryFilter = document.getElementById("categoryFilter");
+
+categoryFilter.addEventListener("change", filterBooks);
+
+
+/* =========================
+   FILTER FUNCTION
+========================= */
+
+function filterBooks() {
+
+    const searchValue = searchInput.value.toLowerCase();
+
+    const selectedCategory = categoryFilter.value;
+
+    const filteredBooks = books.filter(book => {
+
+        const matchesSearch =
+            book.title.toLowerCase().includes(searchValue) ||
+            book.author.toLowerCase().includes(searchValue);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            book.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    displayBooks(filteredBooks);
+
+}
+
+
+/* =========================
+   BORROW BOOK
+========================= */
+
+function borrowBook(bookId) {
+
+    const book = books.find(book => book.id === bookId);
+
+    if (!book) {
+        alert("Book not found.");
+        return;
+    }
+
+    const available = book.quantity - book.borrowed;
+
+    if (available <= 0) {
+        alert("Sorry, this book is not available.");
+        return;
+    }
+
+    const borrowRecord = {
+
+        id: Date.now(),
+
+        bookId: book.id,
+
+        title: book.title,
+
+        author: book.author,
+
+        borrowDate: new Date().toLocaleDateString(),
+
+        returnDate: new Date(
+            Date.now() + 14 * 24 * 60 * 60 * 1000
+        ).toLocaleDateString()
+
+    };
+
+    book.borrowed++;
+
+    borrowedBooks.push(borrowRecord);
+
+    saveBooks();
+
+    saveBorrowedBooks();
+
+    displayBooks();
+
+    updateDashboard();
+
+    alert(
+        `"${book.title}" has been borrowed successfully!\n\n` +
+        `Return date: ${borrowRecord.returnDate}`
+    );
+
+}
+
+
+/* =========================
+   RETURN BOOK
+========================= */
+
+function returnBook(recordId) {
+
+    const recordIndex = borrowedBooks.findIndex(
+        record => record.id === recordId
+    );
+
+    if (recordIndex === -1) {
+        alert("Borrowing record not found.");
+        return;
+    }
+
+    const record = borrowedBooks[recordIndex];
+
+    const book = books.find(
+        book => book.id === record.bookId
+    );
+
+    if (book && book.borrowed > 0) {
+        book.borrowed--;
+    }
+
+    borrowedBooks.splice(recordIndex, 1);
+
+    returnedCount++;
+
+    saveBooks();
+
+    saveBorrowedBooks();
+
+    saveReturnedCount();
+
+    displayBooks();
+
+    updateDashboard();
+
+    alert(
+        `"${record.title}" has been returned successfully.`
+    );
+
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function updateDashboard() {
+
+    const totalBooks = books.reduce(
+        (total, book) => total + book.quantity,
+        0
+    );
+
+    const availableBooks = books.reduce(
+        (total, book) =>
+            total + (book.quantity - book.borrowed),
+        0
+    );
+
+    document.getElementById("totalBooks").textContent =
+        totalBooks;
+
+    document.getElementById("borrowedCount").textContent =
+        borrowedBooks.length;
+
+    document.getElementById("returnedCount").textContent =
+        returnedCount;
+
+    document.getElementById("availableCount").textContent =
+        availableBooks;
+
+    displayBorrowedBooks();
+
+}
+
+
+/* =========================
+   DISPLAY BORROWED BOOKS
+========================= */
+
+function displayBorrowedBooks() {
+
+    const borrowedContainer =
+        document.getElementById("borrowedBooks");
+
+    borrowedContainer.innerHTML = "";
+
+    if (borrowedBooks.length === 0) {
+
+        borrowedContainer.innerHTML = `
+            <p class="empty-message">
+                You have not borrowed any books.
+            </p>
+        `;
+
+        return;
+    }
+
+    borrowedBooks.forEach(record => {
+
+        const item = document.createElement("div");
+
+        item.className = "borrowed-item";
+
+        item.innerHTML = `
+            <div>
+
+                <strong>
+                    ${escapeHTML(record.title)}
+                </strong>
+
+                <p>
+                    Borrowed: ${escapeHTML(record.borrowDate)}
+                </p>
+
+                <p>
+                    Return by: ${escapeHTML(record.returnDate)}
+                </p>
+
+            </div>
+
+            <button
+                class="return-btn"
+                onclick="returnBook(${record.id})"
+            >
+                Return Book
+            </button>
+        `;
+
+        borrowedContainer.appendChild(item);
+
+    });
+
+}
+
+
+/* =========================
+   ADD NEW BOOK
+========================= */
+
+const addBookForm = document.getElementById("addBookForm");
+
+addBookForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title = document.getElementById("newTitle").value.trim();
+
+    const author = document.getElementById("newAuthor").value.trim();
+
+    const category = document.getElementById("newCategory").value;
+
+    const quantity = Number(
+        document.getElementById("newQuantity").value
+    );
+
+    if (!title || !author || !category || quantity < 1) {
+
+        alert("Please enter valid book details.");
+
+        return;
+    }
+
+    const newBook = {
+
+        id: Date.now(),
+
+        title: title,
+
+        author: author,
+
+        category: category,
+
+        quantity: quantity,
+
+        borrowed: 0
+
+    };
+
+    books.push(newBook);
+
+    saveBooks();
+
+    displayBooks();
+
+    updateDashboard();
+
+    addBookForm.reset();
+
+    alert("Book added successfully!");
+
+});
+
+
+/* =========================
+   LOGIN MODAL
+========================= */
+
+function openLogin() {
+
+    closeModals();
+
+    document.getElementById("loginModal").classList.add("active");
+
+}
+
+
+/* =========================
+   REGISTER MODAL
+========================= */
+
+function openRegister() {
+
+    closeModals();
+
+    document.getElementById("registerModal").classList.add("active");
+
+}
+
+
+/* =========================
+   CLOSE MODALS
+========================= */
+
+function closeModals() {
+
+    document.getElementById("loginModal").classList.remove("active");
+
+    document.getElementById("registerModal").classList.remove("active");
+
+}
+
+
+/* =========================
+   LOGIN FORM
+========================= */
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+
+    alert(
+        `Login form submitted for ${email}.\n\n` +
+        `A real login system requires a secure authentication backend.`
+    );
+
+    loginForm.reset();
+
+    closeModals();
+
+});
+
+
+/* =========================
+   REGISTER FORM
+========================= */
+
+const registerForm = document.getElementById("registerForm");
+
+registerForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("registerName").value;
+
+    alert(
+        `Welcome to SmartLib, ${name}!\n\n` +
+        `The registration interface is working. ` +
+        `A secure backend is required to create real user accounts.`
+    );
+
+    registerForm.reset();
+
+    closeModals();
+
+});
+
+
+/* =========================
+   SCROLL TO BOOKS
+========================= */
+
+function scrollToBooks() {
+
+    document.getElementById("books").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================
+   HTML ESCAPE FUNCTION
+========================= */
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, function(character) {
+
+        const characters = {
+
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+
+        };
+
+        return characters[character];
+
+    });
+
+}
+
+
+/* =========================
+   CLOSE MODAL ON BACKGROUND
+========================= */
+
+document.querySelectorAll(".modal").forEach(modal => {
+
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+            closeModals();
+        }
+
+    });
+
+});
+
+
+/* =========================
+   INITIALIZE WEBSITE
+========================= */
+
+displayBooks();
+
+updateDashboard();
