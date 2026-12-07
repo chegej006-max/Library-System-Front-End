@@ -1,149 +1,395 @@
-<!doctype html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Library</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <!-- NAVIGATION -->
-       
-        
-        <!-- DASHBOARD -->
-        <section class="dashboard" id="dashboard">
-        
-            <h2>My Library Dashboard</h2>
-        
-            <div class="dashboard-cards">
-        
-                <div class="dashboard-card">
-                    <h3 id="borrowedCount">0</h3>
-                    <p>Borrowed Books</p>
-                </div>
-        
-                <div class="dashboard-card">
-                    <h3 id="returnedCount">0</h3>
-                    <p>Returned Books</p>
-                </div>
-        
-                <div class="dashboard-card">
-                    <h3 id="availableCount">0</h3>
-                    <p>Available Books</p>
-                </div>
-        
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeKUT Library Management System</title>
+    <link rel="stylesheet" href="lib.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                📚
+                <h2>DeKUT Library</h2>
             </div>
-        
-            <div class="borrowed-list">
-        
-                <h3>My Borrowed Books</h3>
-        
-                <div id="borrowedBooks"></div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <button class="nav-btn active" data-panel="home">
+                🏠 Home
+            </button>
+
+            <button class="nav-btn" data-panel="books">
+                📚 Books
+            </button>
+
+            <button class="nav-btn" data-panel="borrowed">
+                📖 Borrowed Books
+            </button>
+
+            <button class="nav-btn" data-panel="payments">
+                💰 Payments
+            </button>
+
+            <button class="nav-btn" data-panel="account">
+                👤 My Account
+            </button>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <button class="nav-btn" data-panel="admin">
+                ⚙️ Administration
+            </button>
+
+            <div class="sidebar-footer">
+                DeKUT Library System
+                <br>
+                Knowledge is Power
             </div>
-        
-        </section>
-        
-        
-        <!-- ADMIN SECTION -->
-        <section class="admin-section" id="admin">
-        
-            <h2>Library Administration</h2>
-        
-            <p>Add new books to the library collection.</p>
-        
-            <form id="addBookForm">
-        
-                <input type="text" id="newTitle" placeholder="Book Title" required>
-        
-                <input type="text" id="newAuthor" placeholder="Author" required>
-        
-                <select id="newCategory" required>
-        
-                    <option value="">Select Category</option>
-                    <option value="Technology">Technology</option>
-                    <option value="Business">Business</option>
-                    <option value="Science">Science</option>
-                    <option value="Literature">Literature</option>
-                    <option value="History">History</option>
-        
-                </select>
-        
-                <input type="number" id="newQuantity" placeholder="Quantity" min="1" required>
-        
-                <button class="btn-primary" type="submit">
-                    Add Book
-                </button>
-        
-            </form>
-        
-        </section>
-        
-        
-        <!-- LOGIN MODAL -->
-        <div class="modal" id="loginModal">
-        
-            <div class="modal-content">
-        
-                <span class="close" onclick="closeModals()">&times;</span>
-        
-                <h2>Login</h2>
-        
-                <form id="loginForm">
-        
-                    <input type="email" id="loginEmail" placeholder="Email" required>
-        
-                    <input type="password" id="loginPassword" placeholder="Password" required>
-        
-                    <button class="btn-primary" type="submit">
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <h2 id="pageTitle">Home</h2>
+
+                <span id="welcomeUser">Welcome, Guest</span>
+
+            </header>
+
+
+            <!-- HOME PANEL -->
+            <section class="panel active" id="home">
+
+                <div class="home-wallpaper">
+
+                    <div class="wallpaper-content">
+
+                        <h1>Welcome to DeKUT Library</h1>
+
+                        <p>
+                            Your digital gateway to knowledge,
+                            research and discovery.
+                        </p>
+
+                        <button onclick="navigateTo('books')">
+                            Explore Books
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h2 id="totalBooks">0</h2>
+                        <p>Total Books</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="availableBooks">0</h2>
+                        <p>Available Books</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="borrowedBooks">0</h2>
+                        <p>Borrowed Books</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="totalFines">KES 0</h2>
+                        <p>Outstanding Fines</p>
+                    </div>
+
+                </div>
+
+
+                <div class="information-box">
+
+                    <h3>Library Borrowing Policy</h3>
+
+                    <p>📅 Standard borrowing period: 30 days.</p>
+
+                    <p>⚠️ Late return penalty: KSh 200 per day.</p>
+
+                    <p>📕 Lost book penalty: KSh 2,000.</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- BOOKS PANEL -->
+            <section class="panel" id="books">
+
+                <h2>Book Collection</h2>
+
+                <div class="filters">
+
+                    <input type="text" id="searchInput" placeholder="Search books or authors...">
+
+                    <select id="categoryFilter">
+
+                        <option value="all">All Categories</option>
+
+                        <option value="Technology">Technology</option>
+
+                        <option value="Science">Science</option>
+
+                        <option value="Business">Business</option>
+
+                        <option value="Literature">Literature</option>
+
+                    </select>
+
+                </div>
+
+                <div class="book-container" id="bookContainer"></div>
+
+            </section>
+
+
+            <!-- BORROWED BOOKS PANEL -->
+            <section class="panel" id="borrowed">
+
+                <h2>My Borrowed Books</h2>
+
+                <div class="information-box">
+
+                    <p>Borrowing period: 30 days</p>
+
+                    <p>Late penalty: KSh 200 per day</p>
+
+                </div>
+
+                <div id="borrowedList"></div>
+
+            </section>
+
+
+            <!-- PAYMENTS PANEL -->
+            <section class="panel" id="payments">
+
+                <h2>Payments and Penalties</h2>
+
+                <div class="payment-summary">
+
+                    <div class="stat-card">
+                        <h3 id="amountDue">KES 0</h3>
+                        <p>Total Outstanding</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 id="amountPaid">KES 0</h3>
+                        <p>Total Paid</p>
+                    </div>
+
+                </div>
+
+                <h3>Payment Details</h3>
+
+                <div id="paymentList"></div>
+
+                <p class="payment-note">
+                    Payments in this prototype are recorded locally.
+                    Actual M-Pesa or bank processing requires a backend.
+                </p>
+
+            </section>
+
+
+            <!-- ACCOUNT PANEL -->
+            <section class="panel" id="account">
+
+                <h2>My Account</h2>
+
+                <div class="information-box">
+
+                    <p>
+                        Username:
+                        <strong id="accountUsername">Guest</strong>
+                    </p>
+
+                    <p>Account Type: Student</p>
+
+                    <button onclick="logout()">Logout</button>
+
+                </div>
+
+                <div class="account-actions">
+
+                    <button onclick="openModal('loginModal')">
                         Login
                     </button>
-        
-                </form>
-        
-            </div>
-        
-        </div>
-        
-        
-        <!-- REGISTER MODAL -->
-        <div class="modal" id="registerModal">
-        
-            <div class="modal-content">
-        
-                <span class="close" onclick="closeModals()">&times;</span>
-        
-                <h2>Create Account</h2>
-        
-                <form id="registerForm">
-        
-                    <input type="text" id="registerName" placeholder="Full Name" required>
-        
-                    <input type="email" id="registerEmail" placeholder="Email" required>
-        
-                    <input type="password" id="registerPassword" placeholder="Password" required>
-        
-                    <button class="btn-primary" type="submit">
+
+                    <button onclick="openModal('registerModal')">
                         Register
                     </button>
-        
-                </form>
-        
-            </div>
-        
-        </div>
-        
-        
-        <!-- FOOTER -->
-        <footer>
-        
-            <p>Empowering minds through knowledge.</p>
-        
-            <p>© 2026 SmartLib Library System</p>
-        
-        </footer>
-        
-        
-        <script src="script.js"></script>
 
-        
-    </body>
+                </div>
+
+            </section>
+
+
+            <!-- ADMIN PANEL -->
+            <section class="panel" id="admin">
+
+                <div class="admin-heading">
+
+                    <h2>Administration Panel</h2>
+
+                    <button onclick="adminLogout()">
+                        Lock Administration
+                    </button>
+
+                </div>
+
+
+                <div class="information-box">
+
+                    <h3>Add New Book</h3>
+
+                    <form id="addBookForm">
+
+                        <input type="text" id="bookTitle" placeholder="Book Title" required>
+
+                        <input type="text" id="bookAuthor" placeholder="Author" required>
+
+                        <select id="bookCategory" required>
+
+                            <option value="">Select Category</option>
+
+                            <option value="Technology">Technology</option>
+
+                            <option value="Science">Science</option>
+
+                            <option value="Business">Business</option>
+
+                            <option value="Literature">Literature</option>
+
+                        </select>
+
+                        <input type="number" id="bookQuantity" placeholder="Quantity" min="1" required>
+
+                        <label>Upload Book Cover</label>
+
+                        <input type="file" id="bookImage" accept="image/*" required>
+
+                        <img id="imagePreview" alt="Book cover preview">
+
+                        <button type="submit">Add Book</button>
+
+                    </form>
+
+                </div>
+
+
+                <h3>Manage Library Collection</h3>
+
+                <div id="adminBookList"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADMIN ACCESS MODAL -->
+    <div class="modal" id="adminModal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal('adminModal')">
+                &times;
+            </span>
+
+            <h2>Administrator Access</h2>
+
+            <p>Enter the administrator passcode.</p>
+
+            <form id="adminLoginForm">
+
+                <input type="password" id="adminPasscode" placeholder="Enter passcode" required>
+
+                <button type="submit">
+                    Access Administration
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="loginModal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal('loginModal')">
+                &times;
+            </span>
+
+            <h2>Login</h2>
+
+            <form id="loginForm">
+
+                <input type="text" id="loginUsername" placeholder="Username" required>
+
+                <input type="password" id="loginPassword" placeholder="Password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- REGISTER MODAL -->
+    <div class="modal" id="registerModal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal('registerModal')">
+                &times;
+            </span>
+
+            <h2>Create Account</h2>
+
+            <form id="registerForm">
+
+                <input type="text" id="registerUsername" placeholder="Username" required>
+
+                <input type="password" id="registerPassword" placeholder="Password" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="lib.js"></script>
+
+</body>
+
 </html>
