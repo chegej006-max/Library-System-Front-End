@@ -1,160 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DeKUT Library Management System</title>
-    <link rel="stylesheet" href="lib.css">
-</head>
-
-<body>
-
-    <div class="app">
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-
-            <div class="logo">
-                📚
-                <h2>DeKUT Library</h2>
-            </div>
-
-            <p class="menu-title">MAIN MENU</p>
-
-            <button class="nav-btn active" data-panel="home">
-                🏠 Home
-            </button>
-
-            <button class="nav-btn" data-panel="books">
-                📚 Books
-            </button>
-
-            <button class="nav-btn" data-panel="borrowed">
-                📖 Borrowed Books
-            </button>
-
-            <button class="nav-btn" data-panel="payments">
-                💰 Payments
-            </button>
-
-            <button class="nav-btn" data-panel="account">
-                👤 My Account
-            </button>
-
-            <p class="menu-title">MANAGEMENT</p>
-
-            <button class="nav-btn" data-panel="admin">
-                ⚙️ Administration
-            </button>
-
-            <div class="sidebar-footer">
-                DeKUT Library System
-                <br>
-                Knowledge is Power
-            </div>
-
-        </aside>
-
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-
-            <header class="topbar">
-
-                <h2 id="pageTitle">Home</h2>
-
-                <span id="welcomeUser">Welcome, Guest</span>
-
-            </header>
-
-
-            <!-- HOME PANEL -->
-            <section class="panel active" id="home">
-
-                <div class="home-wallpaper">
-
-                    <div class="wallpaper-content">
-
-                        <h1>Welcome to DeKUT Library</h1>
-
-                        <p>
-                            Your digital gateway to knowledge,
-                            research and discovery.
-                        </p>
-
-                        <button onclick="navigateTo('books')">
-                            Explore Books
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <div class="stats">
-
-                    <div class="stat-card">
-                        <h2 id="totalBooks">0</h2>
-                        <p>Total Books</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h2 id="availableBooks">0</h2>
-                        <p>Available Books</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h2 id="borrowedBooks">0</h2>
-                        <p>Borrowed Books</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h2 id="totalFines">KES 0</h2>
-                        <p>Outstanding Fines</p>
-                    </div>
-
-                </div>
-
-
-                <div class="information-box">
-
-                    <h3>Library Borrowing Policy</h3>
-
-                    <p>📅 Standard borrowing period: 30 days.</p>
-
-                    <p>⚠️ Late return penalty: KSh 200 per day.</p>
-
-                    <p>📕 Lost book penalty: KSh 2,000.</p>
-
-                </div>
-
-            </section>
-
-
-            <!-- BOOKS PANEL -->
-            <section class="panel" id="books">
-
-                <h2>Book Collection</h2>
-
-                <div class="filters">
-
-                    <input type="text" id="searchInput" placeholder="Search books or authors...">
-
-                    <select id="categoryFilter">
-
-                        <option value="all">All Categories</option>
-
-                        <option value="Technology">Technology</option>
-
-                        <option value="Science">Science</option>
-
-                        <option value="Business">Business</option>
-
-                        <option value="Literature">Literature</option>
-
-                    </select>
-
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Library</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <!-- NAVIGATION -->
+       
+        
+        <!-- DASHBOARD -->
+        <section class="dashboard" id="dashboard">
+        
+            <h2>My Library Dashboard</h2>
+        
+            <div class="dashboard-cards">
+        
+                <div class="dashboard-card">
+                    <h3 id="borrowedCount">0</h3>
+                    <p>Borrowed Books</p>
                 </div>
 
                 <div class="book-container" id="bookContainer"></div>
