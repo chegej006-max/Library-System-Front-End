@@ -1,179 +1,305 @@
-<!doctype html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Library</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <!-- NAVIGATION -->
-       
-        
-        <!-- DASHBOARD -->
-        <section class="dashboard" id="dashboard">
-        
-            <h2>My Library Dashboard</h2>
-        
-            <div class="dashboard-cards">
-        
-                <div class="dashboard-card">
-                    <h3 id="borrowedCount">0</h3>
-                    <p>Borrowed Books</p>
-                </div>
+<!DOCTYPE html>
+<html lang="en">
 
-                <div class="book-container" id="bookContainer"></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-            </section>
+    <title>DeKUT Library Management System</title>
 
+    <link rel="stylesheet" href="library.css">
+</head>
 
-            <!-- BORROWED BOOKS PANEL -->
-            <section class="panel" id="borrowed">
+<body>
 
-                <h2>My Borrowed Books</h2>
+    <!-- NAVIGATION -->
 
-                <div class="information-box">
+    <header class="navbar">
 
-                    <p>Borrowing period: 30 days</p>
+        <div class="logo">
+            <h2>DeKUT <span>LIBRARY</span></h2>
+        </div>
 
-                    <p>Late penalty: KSh 200 per day</p>
+        <nav>
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('catalogue')">Books</a>
+            <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+            <a href="#" onclick="openAdmin()">Administration</a>
+        </nav>
 
-                </div>
+        <div class="nav-buttons">
+            <button onclick="showPage('login')">Login</button>
+            <button onclick="showPage('register')">Register</button>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
 
-                <div id="borrowedList"></div>
-
-            </section>
+    </header>
 
 
-            <!-- PAYMENTS PANEL -->
-            <section class="panel" id="payments">
+    <!-- HOME PAGE -->
 
-                <h2>Payments and Penalties</h2>
+    <section id="home" class="page active">
 
-                <div class="payment-summary">
+        <div class="hero">
 
-                    <div class="stat-card">
-                        <h3 id="amountDue">KES 0</h3>
-                        <p>Total Outstanding</p>
-                    </div>
+            <div class="hero-content">
 
-                    <div class="stat-card">
-                        <h3 id="amountPaid">KES 0</h3>
-                        <p>Total Paid</p>
-                    </div>
+                <p class="welcome">WELCOME TO</p>
 
-                </div>
+                <h1>DeKUT UNIVERSITY LIBRARY</h1>
 
-                <h3>Payment Details</h3>
-
-                <div id="paymentList"></div>
-
-                <p class="payment-note">
-                    Payments in this prototype are recorded locally.
-                    Actual M-Pesa or bank processing requires a backend.
+                <p>
+                    Discover knowledge, explore ideas and access
+                    learning resources through our digital library.
                 </p>
 
-            </section>
+                <button onclick="showPage('catalogue')">
+                    Explore Books
+                </button>
 
+                <button class="secondary" onclick="showPage('register')">
+                    Join Library
+                </button>
 
-            <!-- ACCOUNT PANEL -->
-            <section class="panel" id="account">
+            </div>
 
-                <h2>My Account</h2>
+        </div>
 
-                <div class="information-box">
+        <div class="home-info">
 
-                    <p>
-                        Username:
-                        <strong id="accountUsername">Guest</strong>
-                    </p>
+            <h2>Your Gateway to Knowledge</h2>
 
-                    <p>Account Type: Student</p>
+            <p>
+                Access academic books, research materials and
+                educational resources conveniently.
+            </p>
 
-                    <button onclick="logout()">Logout</button>
+            <div class="info-cards">
 
+                <div class="info-card">
+                    <h3>📚 Book Collection</h3>
+                    <p>Explore our collection of academic resources.</p>
                 </div>
 
-                <div class="account-actions">
-
-                    <button onclick="openModal('loginModal')">
-                        Login
-                    </button>
-
-                    <button onclick="openModal('registerModal')">
-                        Register
-                    </button>
-
+                <div class="info-card">
+                    <h3>📖 Borrow Books</h3>
+                    <p>Borrow books for a period of 30 days.</p>
                 </div>
 
-            </section>
-
-
-            <!-- ADMIN PANEL -->
-            <section class="panel" id="admin">
-
-                <div class="admin-heading">
-
-                    <h2>Administration Panel</h2>
-
-                    <button onclick="adminLogout()">
-                        Lock Administration
-                    </button>
-
+                <div class="info-card">
+                    <h3>🎓 Student Access</h3>
+                    <p>Manage your borrowing activities online.</p>
                 </div>
 
+            </div>
 
-                <div class="information-box">
+        </div>
 
-                    <h3>Add New Book</h3>
-
-                    <form id="addBookForm">
-
-                        <input type="text" id="bookTitle" placeholder="Book Title" required>
-
-                        <input type="text" id="bookAuthor" placeholder="Author" required>
-
-                        <select id="bookCategory" required>
-
-                            <option value="">Select Category</option>
-
-                            <option value="Technology">Technology</option>
-
-                            <option value="Science">Science</option>
-
-                            <option value="Business">Business</option>
-
-                            <option value="Literature">Literature</option>
-
-                        </select>
-
-                        <input type="number" id="bookQuantity" placeholder="Quantity" min="1" required>
-
-                        <label>Upload Book Cover</label>
-
-                        <input type="file" id="bookImage" accept="image/*" required>
-
-                        <img id="imagePreview" alt="Book cover preview">
-
-                        <button type="submit">Add Book</button>
-
-                    </form>
-
-                </div>
+    </section>
 
 
-                <h3>Manage Library Collection</h3>
+    <!-- CATALOGUE -->
 
-                <div id="adminBookList"></div>
+    <section id="catalogue" class="page">
 
-            </section>
+        <div class="section-heading">
 
-        </main>
+            <h1>Library Catalogue</h1>
 
-    </div>
+            <p>Browse and discover available books.</p>
+
+        </div>
+
+        <div class="catalogue-controls">
+
+            <input type="text" id="searchInput" placeholder="Search books..." oninput="displayBooks()">
+
+            <select id="categoryFilter" onchange="displayBooks()">
+
+                <option value="All">All Categories</option>
+                <option value="Technology">Technology</option>
+                <option value="Programming">Programming</option>
+                <option value="Business">Business</option>
+                <option value="Science">Science</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Literature">Literature</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+        </div>
+
+        <div id="bookContainer" class="book-grid"></div>
+
+    </section>
 
 
-    <!-- ADMIN ACCESS MODAL -->
-    <div class="modal" id="adminModal">
+    <!-- LOGIN -->
+
+    <section id="login" class="page">
+
+        <div class="form-container">
+
+            <h1>Student Login</h1>
+
+            <form onsubmit="login(event)">
+
+                <label>Email Address</label>
+
+                <input type="email" id="loginEmail" required>
+
+                <label>Password</label>
+
+                <input type="password" id="loginPassword" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="#" onclick="showPage('register')">
+                    Register
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRATION -->
+
+    <section id="register" class="page">
+
+        <div class="form-container">
+
+            <h1>Student Registration</h1>
+
+            <form onsubmit="register(event)">
+
+                <label>Full Name</label>
+
+                <input type="text" id="registerName" required>
+
+                <label>Registration Number</label>
+
+                <input type="text" id="registerNumber" required>
+
+                <label>Email Address</label>
+
+                <input type="email" id="registerEmail" required>
+
+                <label>Password</label>
+
+                <input type="password" id="registerPassword" minlength="6" required>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDENT DASHBOARD -->
+
+    <section id="dashboard" class="page">
+
+        <div class="section-heading">
+
+            <h1>Student Dashboard</h1>
+
+            <p id="studentWelcome">
+                Welcome to your library dashboard.
+            </p>
+
+        </div>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Borrowed Books</h3>
+                <h2 id="borrowedCount">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Overdue Books</h3>
+                <h2 id="overdueCount">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Outstanding Fines</h3>
+                <h2 id="outstandingFine">KES 0</h2>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-panel">
+
+            <h2>My Borrowed Books</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Book</th>
+                            <th>Borrowed Date</th>
+                            <th>Due Date</th>
+                            <th>Days Remaining</th>
+                            <th>Fine</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="borrowedTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-panel">
+
+            <h2>Payment History</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Book</th>
+                            <th>Amount</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="paymentTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADMIN LOGIN -->
+
+    <div id="adminModal" class="modal">
 
         <div class="modal-content">
 
@@ -181,17 +307,13 @@
                 &times;
             </span>
 
-            <h2>Administrator Access</h2>
+            <h2>Administration Access</h2>
 
-            <p>Enter the administrator passcode.</p>
+            <form onsubmit="adminLogin(event)">
 
-            <form id="adminLoginForm">
+                <input type="password" id="adminPassword" placeholder="Enter administrator passcode" required>
 
-                <input type="password" id="adminPasscode" placeholder="Enter passcode" required>
-
-                <button type="submit">
-                    Access Administration
-                </button>
+                <button type="submit">Access Administration</button>
 
             </form>
 
@@ -200,59 +322,213 @@
     </div>
 
 
-    <!-- LOGIN MODAL -->
-    <div class="modal" id="loginModal">
+    <!-- ADMINISTRATION PANEL -->
 
-        <div class="modal-content">
+    <section id="adminPanel" class="page">
 
-            <span class="close" onclick="closeModal('loginModal')">
-                &times;
-            </span>
+        <div class="section-heading">
 
-            <h2>Login</h2>
+            <h1>Library Administration</h1>
 
-            <form id="loginForm">
+            <p>Manage library operations and resources.</p>
 
-                <input type="text" id="loginUsername" placeholder="Username" required>
+        </div>
 
-                <input type="password" id="loginPassword" placeholder="Password" required>
+        <div class="dashboard-cards">
 
-                <button type="submit">Login</button>
+            <div class="dashboard-card">
+                <h3>Total Books</h3>
+                <h2 id="totalBooks">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Registered Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Books Borrowed</h3>
+                <h2 id="totalBorrowed">0</h2>
+            </div>
+
+        </div>
+
+
+        <!-- ADD BOOK -->
+
+        <div class="dashboard-panel">
+
+            <h2>Add New Book</h2>
+
+            <form id="addBookForm" onsubmit="addBook(event)">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Book Title</label>
+
+                        <input type="text" id="bookTitle" required>
+                    </div>
+
+                    <div>
+                        <label>Author</label>
+
+                        <input type="text" id="bookAuthor" required>
+                    </div>
+
+                    <div>
+                        <label>Category</label>
+
+                        <select id="bookCategory" required>
+
+                            <option value="Technology">Technology</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Business">Business</option>
+                            <option value="Science">Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Literature">Literature</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Number of Copies</label>
+
+                        <input type="number" id="bookCopies" min="1" value="1" required>
+                    </div>
+
+                    <div>
+                        <label>Book Cover</label>
+
+                        <input type="file" id="bookImage" accept="image/*">
+                    </div>
+
+                </div>
+
+                <button type="submit">Add Book</button>
 
             </form>
 
         </div>
 
-    </div>
 
+        <!-- MANAGE BOOKS -->
 
-    <!-- REGISTER MODAL -->
-    <div class="modal" id="registerModal">
+        <div class="dashboard-panel">
 
-        <div class="modal-content">
+            <h2>Manage Books</h2>
 
-            <span class="close" onclick="closeModal('registerModal')">
-                &times;
-            </span>
+            <div class="table-container">
 
-            <h2>Create Account</h2>
+                <table>
 
-            <form id="registerForm">
+                    <thead>
 
-                <input type="text" id="registerUsername" placeholder="Username" required>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Available</th>
+                            <th>Action</th>
+                        </tr>
 
-                <input type="password" id="registerPassword" placeholder="Password" required>
+                    </thead>
 
-                <button type="submit">Register</button>
+                    <tbody id="adminBookTable"></tbody>
 
-            </form>
+                </table>
+
+            </div>
 
         </div>
 
-    </div>
+
+        <!-- BORROWING RECORDS -->
+
+        <div class="dashboard-panel">
+
+            <h2>Borrowing Records</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Student</th>
+                            <th>Book</th>
+                            <th>Borrowed</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="adminBorrowedTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
 
 
-    <script src="lib.js"></script>
+        <!-- PAYMENT RECORDS -->
+
+        <div class="dashboard-panel">
+
+            <h2>All Payment Records</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Student</th>
+                            <th>Book</th>
+                            <th>Amount</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="adminPaymentTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <button onclick="adminLogout()" class="danger-btn">
+            Exit Administration
+        </button>
+
+    </section>
+
+
+    <!-- NOTIFICATION -->
+
+    <div id="notification"></div>
+
+
+    <footer>
+
+        <h3>DeKUT University Library</h3>
+
+        <p>Knowledge. Research. Innovation.</p>
+
+        <p>&copy; 2026 DeKUT Library Management System</p>
+
+    </footer>
+
+
+    <script src="library.js"></script>
 
 </body>
 
