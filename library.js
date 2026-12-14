@@ -1,6 +1,4 @@
-// ======================================
-// SYSTEM SETTINGS
-// ======================================
+
 
 const BORROWING_DAYS = 30;
 const DAILY_FINE = 200;
@@ -12,9 +10,6 @@ let currentUser = null;
 let adminAuthenticated = false;
 
 
-// ======================================
-// LOCAL STORAGE
-// ======================================
 
 function saveData(key, value) {
 
@@ -68,9 +63,6 @@ function setRecords(key, records) {
 }
 
 
-// ======================================
-// INITIAL DATA
-// ======================================
 
 function initializeLibrary() {
 
@@ -113,13 +105,7 @@ function initializeLibrary() {
     if (!readData("library_payments")) {
         setRecords("library_payments", []);
     }
-
-}
-
-
-// ======================================
-// NOTIFICATIONS
-// ======================================
+    
 
 function notify(message) {
 
@@ -140,9 +126,6 @@ function notify(message) {
 }
 
 
-// ======================================
-// PAGE NAVIGATION
-// ======================================
 
 function showPage(pageId) {
 
@@ -185,9 +168,6 @@ function showPage(pageId) {
 }
 
 
-// ======================================
-// USER REGISTRATION
-// ======================================
 
 function register(event) {
 
@@ -233,10 +213,6 @@ function register(event) {
 }
 
 
-// ======================================
-// USER LOGIN
-// ======================================
-
 function login(event) {
 
     event.preventDefault();
@@ -270,10 +246,6 @@ function login(event) {
 }
 
 
-// ======================================
-// LOGOUT
-// ======================================
-
 function logout() {
 
     currentUser = null;
@@ -283,11 +255,6 @@ function logout() {
     showPage("home");
 
 }
-
-
-// ======================================
-// BOOK MANAGEMENT
-// ======================================
 
 function getBooks() {
 
@@ -383,10 +350,6 @@ function displayBooks() {
 
 }
 
-
-// ======================================
-// BORROW BOOK
-// ======================================
 
 function borrowBook(bookId) {
 
@@ -495,11 +458,6 @@ function getFine(record) {
 
 }
 
-
-// ======================================
-// RETURN BOOK
-// ======================================
-
 function returnBook(recordId) {
 
     if (!currentUser) return;
@@ -572,10 +530,6 @@ function returnBook(recordId) {
 }
 
 
-// ======================================
-// LOST BOOK
-// ======================================
-
 function reportLost(recordId) {
 
     if (!currentUser) return;
@@ -624,10 +578,6 @@ function reportLost(recordId) {
 
 }
 
-
-// ======================================
-// STUDENT DASHBOARD
-// ======================================
 
 function updateDashboard() {
 
@@ -733,7 +683,6 @@ function updateDashboard() {
     });
 
 
-    // PAYMENT HISTORY
 
     const paymentTable = document.getElementById("paymentTable");
 
@@ -776,9 +725,6 @@ function updateDashboard() {
 }
 
 
-// ======================================
-// ADMINISTRATION
-// ======================================
 
 function openAdmin() {
 
@@ -840,9 +786,6 @@ function adminLogout() {
 }
 
 
-// ======================================
-// ADD BOOK
-// ======================================
 
 function addBook(event) {
 
@@ -978,11 +921,6 @@ function removeBook(bookId) {
 
 }
 
-
-// ======================================
-// ADMIN DASHBOARD
-// ======================================
-
 function updateAdminPanel() {
 
     if (!adminAuthenticated) return;
@@ -1004,8 +942,6 @@ function updateAdminPanel() {
     document.getElementById("totalBorrowed").textContent =
         borrowed.filter(item => item[7] === "Borrowed").length;
 
-
-    // BOOK TABLE
 
     const bookTable = document.getElementById("adminBookTable");
 
@@ -1053,9 +989,6 @@ function updateAdminPanel() {
 
     });
 
-
-    // BORROWING TABLE
-
     const borrowingTable = document.getElementById("adminBorrowedTable");
 
     borrowingTable.innerHTML = "";
@@ -1098,8 +1031,6 @@ function updateAdminPanel() {
 
     });
 
-
-    // PAYMENT TABLE
 
     const paymentTable = document.getElementById("adminPaymentTable");
 
@@ -1144,11 +1075,6 @@ function updateAdminPanel() {
     });
 
 }
-
-
-// ======================================
-// APPLICATION STARTUP
-// ======================================
 
 document.addEventListener("DOMContentLoaded", function() {
 
