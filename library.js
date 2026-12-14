@@ -1,8 +1,6 @@
-<<<<<<< HEAD
+// ======================================
 // SYSTEM SETTINGS
-=======
-
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
 
 const BORROWING_DAYS = 30;
 const DAILY_FINE = 200;
@@ -14,10 +12,9 @@ let currentUser = null;
 let adminAuthenticated = false;
 
 
-<<<<<<< HEAD
+// ======================================
 // LOCAL STORAGE
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
 
 function saveData(key, value) {
 
@@ -71,10 +68,9 @@ function setRecords(key, records) {
 }
 
 
-<<<<<<< HEAD
+// ======================================
 // INITIAL DATA
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
 
 function initializeLibrary() {
 
@@ -117,17 +113,13 @@ function initializeLibrary() {
     if (!readData("library_payments")) {
         setRecords("library_payments", []);
     }
-<<<<<<< HEAD
 
 }
 
 
-
+// ======================================
 // NOTIFICATIONS
-
-=======
-    
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
 
 function notify(message) {
 
@@ -148,12 +140,9 @@ function notify(message) {
 }
 
 
-<<<<<<< HEAD
-
+// ======================================
 // PAGE NAVIGATION
-
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
 
 function showPage(pageId) {
 
@@ -196,12 +185,9 @@ function showPage(pageId) {
 }
 
 
-<<<<<<< HEAD
-
+// ======================================
 // USER REGISTRATION
-
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
 
 function register(event) {
 
@@ -247,13 +233,10 @@ function register(event) {
 }
 
 
-<<<<<<< HEAD
-
+// ======================================
 // USER LOGIN
+// ======================================
 
-
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
 function login(event) {
 
     event.preventDefault();
@@ -287,12 +270,10 @@ function login(event) {
 }
 
 
-<<<<<<< HEAD
+// ======================================
 // LOGOUT
+// ======================================
 
-
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
 function logout() {
 
     currentUser = null;
@@ -303,13 +284,11 @@ function logout() {
 
 }
 
-<<<<<<< HEAD
 
+// ======================================
 // BOOK MANAGEMENT
+// ======================================
 
-
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
 function getBooks() {
 
     return getRecords("library_books");
@@ -405,13 +384,10 @@ function displayBooks() {
 }
 
 
-<<<<<<< HEAD
-
+// ======================================
 // BORROW BOOK
+// ======================================
 
-
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
 function borrowBook(bookId) {
 
     if (!currentUser) {
@@ -486,8 +462,9 @@ function borrowBook(bookId) {
 }
 
 
+// ======================================
 // DATE CALCULATIONS
-
+// ======================================
 
 function daysBetween(first, second) {
 
@@ -518,13 +495,11 @@ function getFine(record) {
 
 }
 
-<<<<<<< HEAD
 
-
+// ======================================
 // RETURN BOOK
+// ======================================
 
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
 function returnBook(recordId) {
 
     if (!currentUser) return;
@@ -597,10 +572,10 @@ function returnBook(recordId) {
 }
 
 
-<<<<<<< HEAD
+// ======================================
 // LOST BOOK
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
+
 function reportLost(recordId) {
 
     if (!currentUser) return;
@@ -650,11 +625,10 @@ function reportLost(recordId) {
 }
 
 
-<<<<<<< HEAD
+// ======================================
 // STUDENT DASHBOARD
+// ======================================
 
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
 function updateDashboard() {
 
     if (!currentUser) return;
@@ -759,6 +733,7 @@ function updateDashboard() {
     });
 
 
+    // PAYMENT HISTORY
 
     const paymentTable = document.getElementById("paymentTable");
 
@@ -801,10 +776,9 @@ function updateDashboard() {
 }
 
 
-<<<<<<< HEAD
+// ======================================
 // ADMINISTRATION
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
 
 function openAdmin() {
 
@@ -866,10 +840,9 @@ function adminLogout() {
 }
 
 
-<<<<<<< HEAD
+// ======================================
 // ADD BOOK
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
+// ======================================
 
 function addBook(event) {
 
@@ -966,7 +939,9 @@ function addBook(event) {
 }
 
 
+// ======================================
 // REMOVE BOOK
+// ======================================
 
 function removeBook(bookId) {
 
@@ -1003,12 +978,11 @@ function removeBook(bookId) {
 
 }
 
-<<<<<<< HEAD
 
+// ======================================
 // ADMIN DASHBOARD
+// ======================================
 
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
 function updateAdminPanel() {
 
     if (!adminAuthenticated) return;
@@ -1030,6 +1004,8 @@ function updateAdminPanel() {
     document.getElementById("totalBorrowed").textContent =
         borrowed.filter(item => item[7] === "Borrowed").length;
 
+
+    // BOOK TABLE
 
     const bookTable = document.getElementById("adminBookTable");
 
@@ -1077,6 +1053,9 @@ function updateAdminPanel() {
 
     });
 
+
+    // BORROWING TABLE
+
     const borrowingTable = document.getElementById("adminBorrowedTable");
 
     borrowingTable.innerHTML = "";
@@ -1119,6 +1098,8 @@ function updateAdminPanel() {
 
     });
 
+
+    // PAYMENT TABLE
 
     const paymentTable = document.getElementById("adminPaymentTable");
 
@@ -1164,12 +1145,11 @@ function updateAdminPanel() {
 
 }
 
-<<<<<<< HEAD
 
+// ======================================
 // APPLICATION STARTUP
+// ======================================
 
-=======
->>>>>>> 06bdb4666bf899e0fa47d4dd4f39ceba8a04f970
 document.addEventListener("DOMContentLoaded", function() {
 
     initializeLibrary();
