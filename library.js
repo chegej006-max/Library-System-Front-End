@@ -1,6 +1,4 @@
-// ======================================
 // SYSTEM SETTINGS
-// ======================================
 
 const BORROWING_DAYS = 30;
 const DAILY_FINE = 200;
@@ -12,9 +10,7 @@ let currentUser = null;
 let adminAuthenticated = false;
 
 
-// ======================================
 // LOCAL STORAGE
-// ======================================
 
 function saveData(key, value) {
 
@@ -68,9 +64,7 @@ function setRecords(key, records) {
 }
 
 
-// ======================================
 // INITIAL DATA
-// ======================================
 
 function initializeLibrary() {
 
@@ -117,9 +111,9 @@ function initializeLibrary() {
 }
 
 
-// ======================================
+
 // NOTIFICATIONS
-// ======================================
+
 
 function notify(message) {
 
@@ -140,9 +134,9 @@ function notify(message) {
 }
 
 
-// ======================================
+
 // PAGE NAVIGATION
-// ======================================
+
 
 function showPage(pageId) {
 
@@ -185,9 +179,9 @@ function showPage(pageId) {
 }
 
 
-// ======================================
+
 // USER REGISTRATION
-// ======================================
+
 
 function register(event) {
 
@@ -233,9 +227,9 @@ function register(event) {
 }
 
 
-// ======================================
+
 // USER LOGIN
-// ======================================
+
 
 function login(event) {
 
@@ -270,9 +264,8 @@ function login(event) {
 }
 
 
-// ======================================
 // LOGOUT
-// ======================================
+
 
 function logout() {
 
@@ -285,9 +278,8 @@ function logout() {
 }
 
 
-// ======================================
 // BOOK MANAGEMENT
-// ======================================
+
 
 function getBooks() {
 
@@ -384,9 +376,9 @@ function displayBooks() {
 }
 
 
-// ======================================
+
 // BORROW BOOK
-// ======================================
+
 
 function borrowBook(bookId) {
 
@@ -462,9 +454,8 @@ function borrowBook(bookId) {
 }
 
 
-// ======================================
 // DATE CALCULATIONS
-// ======================================
+
 
 function daysBetween(first, second) {
 
@@ -496,9 +487,8 @@ function getFine(record) {
 }
 
 
-// ======================================
+
 // RETURN BOOK
-// ======================================
 
 function returnBook(recordId) {
 
@@ -572,10 +562,7 @@ function returnBook(recordId) {
 }
 
 
-// ======================================
 // LOST BOOK
-// ======================================
-
 function reportLost(recordId) {
 
     if (!currentUser) return;
@@ -625,9 +612,7 @@ function reportLost(recordId) {
 }
 
 
-// ======================================
 // STUDENT DASHBOARD
-// ======================================
 
 function updateDashboard() {
 
@@ -776,9 +761,7 @@ function updateDashboard() {
 }
 
 
-// ======================================
 // ADMINISTRATION
-// ======================================
 
 function openAdmin() {
 
@@ -840,9 +823,7 @@ function adminLogout() {
 }
 
 
-// ======================================
 // ADD BOOK
-// ======================================
 
 function addBook(event) {
 
@@ -939,9 +920,7 @@ function addBook(event) {
 }
 
 
-// ======================================
 // REMOVE BOOK
-// ======================================
 
 function removeBook(bookId) {
 
@@ -979,9 +958,7 @@ function removeBook(bookId) {
 }
 
 
-// ======================================
 // ADMIN DASHBOARD
-// ======================================
 
 function updateAdminPanel() {
 
@@ -1146,9 +1123,7 @@ function updateAdminPanel() {
 }
 
 
-// ======================================
 // APPLICATION STARTUP
-// ======================================
 
 document.addEventListener("DOMContentLoaded", function() {
 
